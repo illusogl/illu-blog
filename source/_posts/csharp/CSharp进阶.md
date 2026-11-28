@@ -1,11 +1,11 @@
 ---
-title: "C#进阶"
+title: "CSharp进阶"
 date: 2026-11-04 18:19:47
 categories:
-  - "C#"
+  - "CSharp"
 tags:
   - "XMind转换"
-  - "C#"
+  - "CSharp"
 ---
 
 > 这篇「C#进阶」笔记是过去思维导图笔记的ai转换版。

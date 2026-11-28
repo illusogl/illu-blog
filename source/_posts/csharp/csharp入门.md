@@ -1,11 +1,11 @@
 ---
-title: "C#入门"
+title: "CSharp入门"
 date: 2026-11-04 18:19:44
 categories:
-  - "C#"
+  - "CSharp"
 tags:
   - "XMind转换"
-  - "C#"
+  - "CSharp"
 ---
 
 > 这篇「C#入门」笔记是过去思维导图笔记的ai转换版。

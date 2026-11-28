@@ -1,13 +1,13 @@
 ---
-title: C#知识补充之Lazy类
+title: CSharp知识补充之Lazy类
 date: 2026-11-18 9:10:00
 categories:
-  - C#
+  - CSharp
 tags:
-  - C#
+  - CSharp
 ---
 
-> C#知识补充之Lazy类
+> CSharp知识补充之Lazy类
 
 <!-- more -->
 

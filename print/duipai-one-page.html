@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>对拍速查</title><style>
+@page { size: A4; margin: 13mm 14mm 12mm 14mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.5;
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1 { font-size: 18pt; margin: 0 0 1mm; letter-spacing: .4pt; }
+.sub { font-size: 8.8pt; color: #555; margin-bottom: 3.5mm; }
+h2 { font-size: 10.5pt; margin: 3mm 0 1.5mm; border-bottom: .6pt solid #333; padding-bottom: .6mm; }
+p { margin: 0 0 1.5mm; }
+ol { margin: 0 0 2mm 5mm; padding: 0; }
+li { margin: .6mm 0; }
+.label { font-size: 8pt; color: #555; margin: 2mm 0 .6mm; }
+pre {
+  margin: 0 0 2mm;
+  padding: 2mm 2.5mm;
+  border: .4pt solid #bbb;
+  background: #f7f7f7;
+  font-family: Consolas, "Cascadia Mono", "Microsoft YaHei", monospace;
+  font-size: 8.8pt;
+  line-height: 1.3;
+  white-space: pre;
+}
+.note {
+  font-size: 8.4pt;
+  color: #444;
+  border-left: 2pt solid #999;
+  padding-left: 2.5mm;
+  margin: 2mm 0;
+}
+.footer {
+  margin-top: 4mm;
+  font-size: 7.8pt;
+  color: #777;
+  text-align: center;
+}
+</style></head>
+<body>
+<h1>对拍速查（Ubuntu 22.04 / DOMjudge）</h1>
+<div class="sub">sol.cpp 正解 · bf.cpp 暴力 · gen.cpp 数据生成器</div>
+
+<h2>使用步骤</h2>
+<ol>
+  <li>四个文件放同一目录：<code>duipai.sh</code>、<code>gen.cpp</code>、<code>sol.cpp</code>、<code>bf.cpp</code>。</li>
+  <li><code>chmod +x duipai.sh</code>，然后运行 <code>bash duipai.sh</code>。</li>
+  <li><code>gen.cpp</code> 只改“生成数据”那一段；规模开小，值域开小，容易撞出错误。</li>
+  <li>编译参数用 <code>g++ -O2 -std=gnu++20</code>；本地没有静态库就不要加 <code>-static</code>。</li>
+</ol>
+
+<div class="label">duipai.sh</div>
+<pre>#!/bin/bash
+set -e
+# sol.cpp 正解，bf.cpp 暴力，gen.cpp 数据生成器
+for x in sol bf gen; do g++ -O2 -std=gnu++20 -o $x $x.cpp; done
+
+# 跑 10000 组；gen 用 argv[1] 当 seed
+for((i=1;i&lt;=10000;i++));do
+  ./gen $i&gt;in; ./sol&lt;in&gt;a; ./bf&lt;in&gt;b
+  # 输出不同就打印 seed 和输入，然后停下
+  cmp -s a b||{ echo WA $i; cat in; break; }
+done
+</pre>
+
+<div class="label">gen.cpp</div>
+<pre>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main(int argc, char** argv) {
+    mt19937 rng(argc &gt; 1 ? atoi(argv[1]) : 1); // seed：同一 seed 复现同一组数据
+    // 只改下面这一段：按题目输入格式生成
+    int n = 10, m = 20; // 小规模、小值域，错误更容易暴露
+    cout &lt;&lt; n &lt;&lt; &#x27; &#x27; &lt;&lt; m &lt;&lt; &#x27;\n&#x27;;
+    for (int i = 1; i &lt;= n; i++)
+        cout &lt;&lt; rng() % m + 1 &lt;&lt; &quot; \n&quot;[i == n];
+}
+</pre>
+
+<div class="note">
+答案不唯一时，把 <code>cmp</code> 换成 checker；死循环或卡住直接 Ctrl+C。
+DOMjudge 的 C++ 是 G++ 11.3.0 / gnu++20，本地对拍不用 <code>-static</code> 也能跑。
+</div>
+
+<div class="footer">C++ 对拍速查 · 1 / 1</div>
+</body>
+</html>

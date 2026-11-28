@@ -1,11 +1,11 @@
 ---
-title: "C#核心"
+title: "CSharp核心"
 date: 2026-11-04 18:19:46
 categories:
-  - "C#"
+  - "CSharp"
 tags:
   - "XMind转换"
-  - "C#"
+  - "CSharp"
 ---
 
 > 这篇「C#核心」笔记是过去思维导图笔记的ai转换版。

@@ -1,14 +1,14 @@
 ---
-title: "C#基础"
+title: "CSharp基础"
 date: 2026-11-04 18:19:45
 categories:
-  - "C#"
+  - "CSharp"
 tags:
   - "XMind转换"
-  - "C#"
+  - "CSharp"
 ---
 
-> 这篇「C#基础」笔记是过去思维导图笔记的ai转换版。
+> 这篇「CSharp基础」笔记是过去思维导图笔记的ai转换版。
 
 ## 1. 语法
 
